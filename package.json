@@ -1,0 +1,17 @@
+{
+  "name": "pixellith-10m",
+  "version": "1.0.0",
+  "description": "PIXELLITH: 10M — A massive 10-million-pixel procedural mining, physics, destruction and incremental exploration game.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/verify.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pixi.js": "^8.24.0"
+  }
+}
