@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10M</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+  <canvas id="aimCanvas"></canvas>
+
+  <!-- TOP-LEFT: Single minimal pixel currency box (exact reference match!) -->
+  <div id="currencyBox" title="Pixels">
+    <span id="statPixels">80</span><span class="px-dot">♦</span>
+  </div>
+
+  <!-- TOP-RIGHT: Minimal Pixels Broken out of 10,000,000 + glowing purple Upgrade Points + white Archive box -->
+  <div id="topRightCluster">
+    <div id="levelWrap">
+      <div id="levelTrack"><i id="levelFill"></i></div>
+      <div id="levelXP">0 / 10,000,000</div>
+    </div>
+    <button id="btnSkillTree" class="star-box purple" title="Upgrades (U / Tab)">
+      <span class="star-glyph">✦</span>
+      <span id="statSkillPoints">2</span>
+    </button>
+    <button id="btnCodex" class="star-box white" title="Archive & Stats (C)">
+      <span class="star-glyph">✦</span>
+      <span id="statRelicStars">0</span>
+    </button>
+  </div>
+
+  <!-- LEFT EDGE: Vertical stack of tiny square ball buy boxes + locked crosshair slots -->
+  <div id="leftDock"></div>
+
+  <!-- RIGHT EDGE: Vertical stack of tiny active/owned count boxes with white corner brackets -->
+  <div id="rightDock"></div>
+
+  <!-- Tiny subtle corner tooltip for left/right square dock icons -->
+  <div id="dockTooltip" class="hidden"></div>
+
+  <!-- Minimal bottom-left micro buttons (almost invisible until hovered) -->
+  <div id="microBar">
+    <button id="btnMapToggle" class="micro-btn" title="World Map (M)">MAP</button>
+    <button id="btnPause" class="micro-btn" title="Pause (Space)">II</button>
+    <button id="btnMute" class="micro-btn" title="Audio">SFX</button>
+    <button id="btnSave" class="micro-btn" title="Save (Ctrl+S)">SAV</button>
+    <button id="btnSettings" class="micro-btn" title="Settings">CFG</button>
+  </div>
+
+  <!-- Optional popup minimap (hidden by default for maximum minimalism!) -->
+  <div id="minimapWrap" class="hidden">
+    <div class="minimap-header">
+      <span id="minimapCoords">1600, 1600</span>
+      <button id="btnCloseMap" class="micro-x">X</button>
+    </div>
+    <canvas id="minimapCanvas" width="180" height="180"></canvas>
+  </div>
+
+  <!-- Minimal Toast Stack (brief subtle notifications for level up, relics, golden pixel) -->
+  <div id="toasts"></div>
+
+  <!-- Fullscreen Skill Tree Overlay (matches uploaded_media_2!) -->
+  <div id="skillTreeModal" class="hidden"></div>
+
+  <!-- Minimal Archive / Stats Popup (opened via white star box or C key) -->
+  <div id="codexModal" class="overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>ARCHIVE &amp; STATS</span>
+        <button id="btnCloseCodex" class="st-close-inline">X</button>
+      </div>
+      <div id="codexBody" class="modal-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Minimal Settings Popup -->
+  <div id="settingsModal" class="overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>SETTINGS</span>
+        <button id="btnCloseSettings" class="st-close-inline">X</button>
+      </div>
+      <div class="settings-grid">
+        <label><span>Master</span><input id="volMaster" type="range" min="0" max="1" step="0.01" value="0.7" /></label>
+        <label><span>Music</span><input id="volMusic" type="range" min="0" max="1" step="0.01" value="0.35" /></label>
+        <label><span>SFX</span><input id="volSfx" type="range" min="0" max="1" step="0.01" value="0.6" /></label>
+        <label>
+          <span>Seed</span>
+          <input id="seedInput" class="text-in" type="text" maxlength="16" placeholder="Seed..." />
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="btnApplySeed" class="flat-btn">New Seed</button>
+        <button id="btnExportSave" class="flat-btn">Export</button>
+        <button id="btnImportSave" class="flat-btn">Import</button>
+      </div>
+      <div class="modal-hint">
+        Drag: Place &amp; Throw Ball · Scroll: Zoom · Right-Drag / WASD: Pan · U: Tree · M: Map · H: Center
+      </div>
+      <input id="importFileInput" type="file" accept=".json" class="hidden" />
+    </div>
+  </div>
+
+  <!-- Minimal Start Overlay (canvas already live underneath!) -->
+  <div id="welcomeOverlay" class="overlay soft">
+    <div class="welcome-box">
+      <div class="core-square"></div>
+      <div class="welcome-title">10M PIXELS</div>
+      <div class="welcome-sub">10,240,000 blocks · 1 Golden Pixel</div>
+      <div class="welcome-actions">
+        <button id="btnStartNew" class="flat-btn primary">PLAY</button>
+        <button id="btnContinue" class="flat-btn hidden">RESUME</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Golden Pixel Discovery Finale -->
+  <div id="goldenModal" class="overlay hidden">
+    <div class="modal-box gold-border">
+      <div class="gold-square"></div>
+      <div class="welcome-title" style="color:#ffd830">GOLDEN PIXEL FOUND</div>
+      <div id="goldenStats" class="golden-stats"></div>
+      <div class="welcome-actions">
+        <button id="btnContinueEndless" class="flat-btn primary">CONTINUE</button>
+        <button id="btnPlayNewSeed" class="flat-btn">NEW SEED</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
